@@ -1,0 +1,92 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html, body, #root { height: 100%; }
+
+body {
+  @apply bg-night-950 text-slate-100 font-sans;
+  background-image:
+    radial-gradient(ellipse 80% 50% at 50% -10%, rgba(240,166,58,0.10), transparent),
+    radial-gradient(circle at 1px 1px, rgba(255,255,255,0.045) 1px, transparent 0);
+  background-size: auto, 28px 28px;
+  background-attachment: fixed;
+}
+
+h1, h2, h3, .font-display { font-family: 'Space Grotesk', ui-sans-serif, system-ui; }
+.font-mono, .mono { font-family: 'IBM Plex Mono', ui-monospace, monospace; }
+
+
+.btn-primary {
+  @apply bg-safe-400 hover:bg-safe-300 text-night-950 font-semibold rounded-lg px-4 py-2.5 transition
+         disabled:opacity-50 disabled:cursor-not-allowed shadow-[0_4px_20px_-4px_rgba(240,166,58,0.5)];
+}
+.btn-secondary {
+  @apply bg-white/[0.04] hover:bg-white/[0.08] text-slate-100 font-medium rounded-lg px-4 py-2.5 transition border border-white/10;
+}
+.btn-danger {
+  @apply bg-alert-500 hover:bg-alert-600 text-white font-semibold rounded-lg px-4 py-2.5 transition;
+}
+
+/* ---------- Cards / inputs ---------- */
+.card { @apply bg-night-850 border border-white/[0.08] rounded-2xl shadow-[0_20px_50px_-20px_rgba(0,0,0,0.6)]; }
+.input { @apply w-full bg-night-900 border border-white/10 rounded-lg px-3.5 py-2.5 text-slate-100 placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-safe-400/50 focus:border-safe-400/40 transition; }
+.label { @apply block text-sm font-medium text-slate-400 mb-1.5; }
+.badge { @apply inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-semibold tracking-wide; }
+.eyebrow { @apply font-mono text-xs uppercase tracking-[0.2em] text-safe-400/90; }
+
+
+.ticket {
+  @apply relative bg-gradient-to-br from-paper-100 to-paper-200 text-night-950 rounded-2xl overflow-hidden;
+  box-shadow: 0 30px 60px -25px rgba(0,0,0,0.55), 0 2px 0 rgba(0,0,0,0.04) inset;
+}
+.ticket-perf {
+  position: relative;
+}
+.ticket-perf::before,
+.ticket-perf::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  width: 22px;
+  height: 22px;
+  border-radius: 9999px;
+  background: theme('colors.night.950');
+  transform: translateY(-50%);
+}
+.ticket-perf::before { left: -11px; }
+.ticket-perf::after { right: -11px; }
+.ticket-dashed {
+  border-top: 2px dashed rgba(10,13,32,0.22);
+}
+.ticket-dark {
+  @apply relative bg-gradient-to-br from-night-850 to-night-900 text-slate-100 border border-white/10 rounded-2xl overflow-hidden;
+}
+.ticket-dark .ticket-perf::before,
+.ticket-dark .ticket-perf::after {
+  background: theme('colors.night.950');
+}
+.ticket-dark .ticket-dashed {
+  border-top: 2px dashed rgba(255,255,255,0.14);
+}
+
+.section { @apply py-20 md:py-28; }
+.section-tight { @apply py-14; }
+
+
+.map-container {
+  height: 320px;
+  width: 100%;
+  border-radius: 0.75rem;
+  overflow: hidden;
+  border: 1px solid rgba(255,255,255,0.1);
+}
+.map-container-sm {
+  height: 180px;
+  width: 100%;
+  border-radius: 0.75rem;
+  overflow: hidden;
+  border: 1px solid rgba(255,255,255,0.1);
+}
+
+.leaflet-container { z-index: 0; }
